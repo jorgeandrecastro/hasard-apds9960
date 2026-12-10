@@ -1,0 +1,48 @@
+[package]
+name = "hasard-apds9960"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Jorge Andre Castro"]
+description = "Async no_std APDS-9960 gesture, proximity and color sensor driver for RISC-V (Hasard) or Embassy on ARM."
+documentation = "https://docs.rs/hasard-apds9960"
+readme = "README.md"
+keywords = ["hasard", "apds9960", "gesture", "color-sensor", "no-std"]
+categories = ["embedded", "no-std", "hardware-support"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jorgeandrecastro/hasard-apds9960"
+exclude = [".github/"]
+
+[lib]
+name = "hasard_apds9960"
+path = "src/lib.rs"
+
+[features]
+default = ["riscv"]
+
+# Hasard async for RISC-V
+riscv = ["time-riscv"]
+time-riscv = ["dep:hasard-time"]
+
+# Embassy for ARM
+arm = ["time-arm"]
+time-arm = ["dep:embassy-time"]
+
+# Derive `defmt::Format` on the public types.
+defmt = ["dep:defmt"]
+
+[dependencies]
+embedded-hal-async = "1.0"
+
+embassy-time = { version = "0.5", optional = true, default-features = false }
+
+hasard-time = { package = "hasard-time", version = "0.5", optional = true, default-features = false }
+
+defmt = { version = "0.3", optional = true }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
